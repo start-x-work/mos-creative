@@ -36,10 +36,14 @@ These require credentials/permissions not available to the build agent:
    - `NPM_TOKEN` (npm automation token with publish rights to `@start-x-work`)
    - `CLOUDFLARE_API_TOKEN` (Pages:Edit)
    - `CLOUDFLARE_ACCOUNT_ID`
-2. Flip repository visibility to **public** when ready to launch.
+2. Repository visibility is **public**. Confirmed on GitHub on 2026-12-01
+   (`start-x-work/mos-creative` is not private). The original switch date is
+   not in this file.
 3. Apply CR1 spec v2.1 (the 7 reconciliations in `audit-cr1v2.md`) and the
    "body-integration cancelled" overwrite records in the private strategy docs.
+   Not marked done here: `audit-cr1v2.md` asks for that revision and does not
+   record that it was applied.
 
-Once (1) and (2) are done, publish/deploy run via the gated workflows:
+Once the secrets in (1) are set, publish/deploy run via the gated workflows:
 - `Release (npm publish)` — push tag `v0.1.0` (or run manually).
 - `Deploy Web (Cloudflare Pages)` — run manually (workflow_dispatch).
