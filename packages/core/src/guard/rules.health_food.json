@@ -1,5 +1,7 @@
 {
   "set": "health_food",
+  "version": "0.1.0",
+  "reviewedAt": "2026-07-15",
   "note": "初期版。健康食品（薬機法・景表法・健康増進法）の観点。D-6 承認の対象。",
   "rules": [
     {
@@ -14,13 +16,25 @@
         "免疫力が上がる",
         "がんに効く"
       ],
-      "point": "食品で医薬品的な効能を標榜すると、薬機法・健康増進法上の問題となる可能性があります。表現できる範囲か確認してください。"
+      "point": "食品で医薬品的な効能を標榜すると、薬機法・健康増進法上の問題となる可能性があります。表現できる範囲か確認してください。",
+      "source": {
+        "title": "消費者庁 健康食品に関する景品表示法・健康増進法",
+        "url": "https://www.caa.go.jp/policies/policy/representation/extravagant_advertisement/",
+        "reviewedOn": "2026-07-15"
+      },
+      "approvedOn": "2026-07-15"
     },
     {
       "id": "health_superiority",
       "severity": "info",
       "terms": ["飲むだけで", "食べるだけで", "誰でも痩せる"],
-      "point": "効果を過度に断定・簡便化する表現です。景表法（優良誤認）の観点で確認してください。"
+      "point": "効果を過度に断定・簡便化する表現です。景表法（優良誤認）の観点で確認してください。",
+      "source": {
+        "title": "消費者庁 健康食品に関する景品表示法・健康増進法",
+        "url": "https://www.caa.go.jp/policies/policy/representation/extravagant_advertisement/",
+        "reviewedOn": "2026-07-15"
+      },
+      "approvedOn": "2026-07-15"
     }
   ]
 }

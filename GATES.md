@@ -8,6 +8,7 @@ decision trail travels with the code.
 - Scope: `packages/core/src/guard/rules.general.json`,
   `rules.cosmetics.json`, `rules.health_food.json`, `rules.finance.json`.
 - Status: **approved for v0.1 by the product owner (2026-07-15).**
+- 2026-12-02: those same initial rules now carry a primary-source URL, `reviewedOn`, and `approvedOn` (the D-6 date above). No rule text was added. A new rule is not published unless this file gains one approval line for it.
 - Note: these are explicitly *initial* dictionaries that surface points to
   check; they are not legal advice. They are expected to be refined over time.
   The guard advises only (highlight + point) and never proposes wording.

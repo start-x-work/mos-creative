@@ -1,6 +1,6 @@
 {
   "name": "@start-x-work/mos-creative",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "type": "module",
   "license": "Apache-2.0",
@@ -22,6 +22,9 @@
       "require": "./dist/index.cjs"
     }
   },
+  "bin": {
+    "mos-creative": "./dist/cli.js"
+  },
   "files": [
     "dist"
   ],
@@ -29,11 +32,12 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
+    "citty": "^0.2.2",
     "zod": "^4.4.3"
   }
 }
