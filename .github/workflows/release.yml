@@ -8,12 +8,11 @@ name: Release (npm publish)
 #
 # Trigger: push a tag like v0.1.0, or run manually.
 on:
-  push:
-    tags: ["v*"]
   workflow_dispatch:
 
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -26,12 +25,24 @@ jobs:
           node-version: 22
           cache: pnpm
           registry-url: "https://registry.npmjs.org"
+      - name: Use an npm CLI that can publish with OIDC
+        run: npm install -g npm@11
       - run: pnpm install --frozen-lockfile
+      - name: Stop if this version is already on npm
+        run: |
+          NAME=$(node -p "require('./packages/core/package.json').name")
+          VERSION=$(node -p "require('./packages/core/package.json').version")
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+            echo "::error::$NAME@$VERSION is already published. Bump the version in package.json first."
+            exit 1
+          fi
       - run: pnpm lint:forbidden
+      - run: pnpm lint
       - run: pnpm build
       - run: pnpm test
+      - run: pnpm typecheck
       - name: Publish core to npm
-        run: pnpm --filter @start-x-work/mos-creative publish --no-git-checks --access public
+        run: pnpm --filter @start-x-work/mos-creative publish --no-git-checks --access public --provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 

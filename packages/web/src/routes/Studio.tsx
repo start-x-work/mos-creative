@@ -22,6 +22,11 @@ import { loadAiKeys } from "../lib/ai-settings";
 import { DEFAULT_MODEL, generateText } from "../lib/gemini";
 import { putRecord } from "../storage/db";
 
+function selectedModel(): string {
+  const configured = loadAiKeys().geminiModel?.trim();
+  return configured || DEFAULT_MODEL;
+}
+
 const FORMATS: Format[] = [
   "ad_copy",
   "lp_hero",
@@ -62,7 +67,7 @@ export function Studio() {
     setRecord(null);
     try {
       const key = loadAiKeys().gemini ?? "";
-      const text = await generateText(buildPrompt(brief), key, DEFAULT_MODEL);
+      const text = await generateText(buildPrompt(brief), key, selectedModel());
       setDraft(text);
       runReview(text);
     } catch (e) {
@@ -90,7 +95,7 @@ export function Studio() {
         id: crypto.randomUUID(),
         briefId: brief.product.name || "brief",
         text: draft,
-        model: DEFAULT_MODEL,
+        model: selectedModel(),
         createdAt: new Date().toISOString(),
       },
       status: "draft",

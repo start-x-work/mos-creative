@@ -4,6 +4,8 @@ const STORAGE_KEY = "mos-creative-ai-keys";
 
 export interface AiKeys {
   gemini?: string;
+  /** Empty means the default in gemini.ts. Stored only in sessionStorage. */
+  geminiModel?: string;
 }
 
 export function loadAiKeys(): AiKeys {
