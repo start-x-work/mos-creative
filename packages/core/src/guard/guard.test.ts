@@ -1,6 +1,36 @@
 import { describe, expect, it } from "vitest";
 import { buildApproval } from "../approval";
-import { resolveRuleSets, runGuard } from "./guard";
+import {
+  assertPublishedRuleMetadata,
+  BUILTIN_RULE_SETS,
+  resolveRuleSets,
+  runGuard,
+} from "./guard";
+
+describe("published rule metadata", () => {
+  it("rejects a published dictionary that has no source or approval date", () => {
+    expect(() =>
+      assertPublishedRuleMetadata(Object.values(BUILTIN_RULE_SETS)),
+    ).not.toThrow();
+    expect(() =>
+      assertPublishedRuleMetadata([
+        {
+          set: "draft",
+          version: "0.0.0",
+          reviewedAt: "2026-12-02",
+          rules: [
+            {
+              id: "unapproved",
+              severity: "warning",
+              terms: ["見本"],
+              point: "確かめる点",
+            },
+          ],
+        },
+      ]),
+    ).toThrow(/承認の日がありません/);
+  });
+});
 
 describe("runGuard", () => {
   it("highlights assertions with a point to check, and only advises", () => {

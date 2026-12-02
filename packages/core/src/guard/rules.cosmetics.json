@@ -1,5 +1,7 @@
 {
   "set": "cosmetics",
+  "version": "0.1.0",
+  "reviewedAt": "2026-07-15",
   "note": "初期版。薬機法（化粧品）の観点。D-6 承認の対象。法的審査の代替ではなく気づきの提供。",
   "rules": [
     {
@@ -16,13 +18,25 @@
         "アトピー",
         "ニキビが治る"
       ],
-      "point": "化粧品の効能効果として標榜できる範囲を超える可能性があります。薬機法上、認められた効能の範囲か確認してください。"
+      "point": "化粧品の効能効果として標榜できる範囲を超える可能性があります。薬機法上、認められた効能の範囲か確認してください。",
+      "source": {
+        "title": "厚生労働省 医薬品・医療機器等",
+        "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/index.html",
+        "reviewedOn": "2026-07-15"
+      },
+      "approvedOn": "2026-07-15"
     },
     {
       "id": "cosmetics_medical",
       "severity": "warning",
       "terms": ["医薬品", "予防", "殺菌", "抗菌", "細胞", "再生"],
-      "point": "医薬品的な効能を暗示する語です。化粧品の広告表現として適切か確認してください。"
+      "point": "医薬品的な効能を暗示する語です。化粧品の広告表現として適切か確認してください。",
+      "source": {
+        "title": "厚生労働省 医薬品・医療機器等",
+        "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/index.html",
+        "reviewedOn": "2026-07-15"
+      },
+      "approvedOn": "2026-07-15"
     }
   ]
 }

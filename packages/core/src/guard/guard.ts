@@ -12,6 +12,12 @@ import healthFood from "./rules.health_food.json";
  * not an omission. A GuardFinding has no suggestion/alternative field.
  */
 
+export interface GuardRuleSource {
+  title: string;
+  url: string;
+  reviewedOn: string;
+}
+
 export interface GuardRule {
   id: string;
   severity: GuardSeverity;
@@ -20,11 +26,17 @@ export interface GuardRule {
   terms?: string[];
   /** If NONE of these markers are present, raise a single finding. */
   requireOneOf?: string[];
+  /** Primary source. Required on the published dictionaries. */
+  source?: GuardRuleSource;
+  /** Date the product owner approved this rule. Required on published rules. */
+  approvedOn?: string;
 }
 
 export interface GuardRuleSet {
   set: string;
   note?: string;
+  version?: string;
+  reviewedAt?: string;
   rules: GuardRule[];
 }
 
@@ -34,6 +46,32 @@ export const BUILTIN_RULE_SETS: Record<string, GuardRuleSet> = {
   health_food: healthFood as GuardRuleSet,
   finance: finance as GuardRuleSet,
 };
+
+/**
+ * Published dictionaries must name a primary source, a review date, and the
+ * owner's approval date. A rule without those is not shipped.
+ */
+export function assertPublishedRuleMetadata(sets: GuardRuleSet[]): void {
+  for (const ruleSet of sets) {
+    if (!ruleSet.version || !ruleSet.reviewedAt) {
+      throw new Error(
+        `辞書 ${ruleSet.set} に version と reviewedAt がありません`,
+      );
+    }
+    for (const rule of ruleSet.rules) {
+      if (
+        !rule.source?.title ||
+        !rule.source.url ||
+        !rule.source.reviewedOn ||
+        !rule.approvedOn
+      ) {
+        throw new Error(
+          `規則 ${ruleSet.set}/${rule.id} に出どころ・見直しの日・承認の日がありません`,
+        );
+      }
+    }
+  }
+}
 
 /** Resolve the rule sets to apply: general is always included. */
 export function resolveRuleSets(

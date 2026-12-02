@@ -38,9 +38,11 @@ export {
   toMarketingOsJson,
 } from "./export/index";
 export {
+  assertPublishedRuleMetadata,
   BUILTIN_RULE_SETS,
   type GuardRule,
   type GuardRuleSet,
+  type GuardRuleSource,
   resolveRuleSets,
   runGuard,
 } from "./guard/guard";
