@@ -39,10 +39,12 @@ These require credentials/permissions not available to the build agent:
 2. Repository visibility is **public**. Confirmed on GitHub on 2026-12-01
    (`start-x-work/mos-creative` is not private). The original switch date is
    not in this file.
-3. Apply CR1 spec v2.1 (the 7 reconciliations in `audit-cr1v2.md`) and the
+3. Apply CR1 spec v2.1 (the 7 reconciliations) and the
    "body-integration cancelled" overwrite records in the private strategy docs.
-   Not marked done here: `audit-cr1v2.md` asks for that revision and does not
-   record that it was applied.
+   The audit log moved, unchanged, to the private `pipeline` repository at
+   `docs/mos-creative/audit-cr1v2.md`. It is not linked from this public
+   repository. That log asks for the v2.1 revision and does not record that it
+   was applied, so this step is not marked done.
 
 Once the secrets in (1) are set, publish/deploy run via the gated workflows:
 - `Release (npm publish)` — push tag `v0.1.0` (or run manually).
